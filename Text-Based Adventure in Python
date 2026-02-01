@@ -1,0 +1,99 @@
+import sys
+import random
+
+name = input('What is your name Challenger? ')
+
+print('Hello, ', name)
+
+option = 0
+
+while option < 1 or option > 3:
+    print('\n what a pleasure it is to meet you challenger! \n which class best suits you? \n')
+    option = int(input('1. Mage \n2. Hunter \n3. Warror \nChoose your class '))
+    if option == 1:
+        print(f'\nWell {name}, see you are intellegent, \nhopefully this helps you...')
+        print('You got a Tome!')
+        weapon = 'Tome'
+    elif option == 2:
+        print(f'\n well {name}, quick and agile hopefully you can keep the monsters away....with this')
+        print('You got a Dagger')
+        weapon = "Dagger"
+    elif option == 3:
+        print(f'\nWell {name}, Up close and personal is your style, i got just the thing!')
+        print('You got a Wooden Sword')
+        weapon = "Wooden Sword"
+    else:
+        print("listen this is the first question?! what are you doing?\n come on you can do this... pick a class")
+print(f'\n \n {name} .... wake up\n its time for you to wake up \n......... \n WAKE UP {name}!!!!')
+print('\n you open your eyes but you can see almost nothing, pitch black behind you with a small light ahead \n you pick yourself up and push towards the light')
+print('\n \nas you reach the light you relize you were in a large cave \nas the cave opens to 10 foot hole and you see the sunshine and forrest outside\nand a large gray rat standing in the way')
+print(f'\nA quick look down and you realize your wearing grubby cotton clothes(like from medieval days) and your hand is cluching a {weapon}')
+print('\nWhat do you do?')
+
+option = 0
+
+
+if weapon == 'Tome':
+    print('1. Open the tome and see what helpful information it holds')
+    print('2. Throw the book at the rat and make a break for the sunshine')
+    print('3. try to tackle the rat and take it down')
+elif weapon == 'Dagger':
+    print('1. Crouch in the darkness and sneak up on the rat')
+    print('2. throw the dagger at the huge ran and b-line it outta there')
+    print('3. try to tackle the rat and Stab Stab Stab')
+elif weapon == 'Wooden Sword':
+    print('1. CHARGE!!!!!!!')
+    print('2. throw the sword right at the rat, and run for it!')
+    print('3.toss the sword its wood. tackle the rat, time for a knuckle sandwich')
+
+option = 0 
+xp = 0
+spell = 0
+hp = 100
+
+while option < 1 or option > 3:
+    option = int(input('Make your choice '))
+    if option == 1:
+        if weapon == 'Tome':
+            print('your hand runs over the Tomb, as it does faint blue runes appear on the cover. \nas you open it you see blank pages, you stare harder and before your eyes you see the page come to live \nSpark while holding you hands forward yell ta do Ren \nYou put your hand forward, take a deep breath \n TA DO REN \n your ears ring, you eyes blur, and a sharp pain in your head when a small spark of lighting dashes out of you hands \n The rat screams and flips over immeditly small amount of smoke as the rats small paws twitch')
+            print('Learned Spell Spark')
+            print('Gained 5xp')
+            xp += 5
+            spell = 'Spark'
+        elif weapon == 'dagger':
+            print('You couch down, staying out of the light and slowly walking closer and closer to the rat \nYou get closer /n10 Feet \n 5 feet \n The Rat doesnt notice you \nquick as you can you drive your dagger sraight up and back down down on the rat \nIt squeals loudly and stops moving under you')
+            xp += 5
+        elif weapon == 'Wooden Sword':
+            print('You yell "CHARGE!!!!!" blood rushes to you legs as you sprint full speed at the rat /nThe rat turns around with eyes twice their size as you barrel right up to it \nYou swing the sword behind your back and whirl it back across the front of your body connecting with the skull of the rat \n"BONK" like hitting a baseball outta the park \n you trip over the rat and stumble at the very mouth of the cave looking out at at a beauiful forrest, a small squeek behind you unfazes you can you spin you head around to see a rats last breath leave him')
+            xp += 5
+    elif option == 2:
+        if weapon == 'Tome':
+            print('Sprinting to the rat you raise the tome above you head and chuck it \n it smacks the rat in the head just as you clear the rats head in a long jump /nYour feet connect flat and secure you run full sprint out of the mouth of the cave /nNot looking back for your tome, or for the rat')
+            print('Weapon Lost : Tome')
+            weapon == 'none'
+        elif weapon == 'dagger':
+            print('Sprinting to the rat you raise the dagger above you head and chuck it \n it smacks the rat in the head just as you clear the rats head in a long jump /nYour feet connect flat and secure you run full sprint out of the mouth of the cave /nNot looking back for your dagger, or for the rat')
+            print('Weapon Lost : Dagger')
+            weapon == 'none'
+        elif weapon == 'Wooden Sword':
+            print('Sprinting to the rat you raise the sword above you head and chuck it \n it smacks the rat in the head just as you clear the rats head in a long jump /nYour feet connect flat and secure you run full sprint out of the mouth of the cave /nNot looking back for your sword, or for the rat')
+            print('Weapon Lost : Wooden Sword')
+            weapon == 'none'
+    elif option == 3:
+        if weapon == 'Tome':
+            print('you run full speed at the rat \nYou dive head first in the rat and as you grip his dark grey fun it squeals loudly \nYou wrap your hole body gripping it as tight as you can \n the rat bites your arm and you howl but the pain bring the tome to you mind \nYou shout TA DO REN \n you can the rat convulse for a few seconds then the rat goes limp in your arms \nYou stagger to your feet and look down, rat still spasming \n Youve done it')
+            xp += 5
+            hp -= 25
+            print('You are bleeding from your arm and head is killing (25 Dmg) -25 health')
+        elif weapon =='Dagger':
+            print('you run full speed at the rat \nYou dive head first in the rat and as you grip his dark grey fun it squeals loudly \n as you land you feel you dagger go deep and the rat stop moving but it doesnt stop you \n you stand up drenched in blood but alive')
+            xp += 5
+        elif weapon == 'Wooden Sword':
+            print('you toss the sword, running full sprint into the rat you arm raised about your head \nAs you meet the rat you hand comes whirling down from well behind you back and connects with the rats head, with one swing the rat goes limp \nYou swing a couple more times to be sure but the rat is subdued and you look up to the mouth of the cave')
+            xp += 5
+    else:
+        print('Ugh what?')
+print('you wonder out into the woods')
+print('As you step out of the woods as the sun blinds you you slowly get your vision \nLush deep green tress strong like oak as far as the eyes can see \n lost in a dark woods')
+
+sys.exit()
