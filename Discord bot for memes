@@ -1,0 +1,36 @@
+import discord
+import aiohttp
+
+# Function to get the raw URL from r/memes
+async def get_meme_url():
+    url = 'https://meme-api.com/gimme/memes'
+    try:
+        async with aiohttp.ClientSession() as session:
+            async with session.get(url) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    # Just return the URL and the title as plain text
+                    return f"**{data['title']}**\n{data['url']}"
+                return "Could not fetch a meme right now!"
+    except Exception as e:
+        return f"An error occurred: {e}"
+
+class MyClient(discord.Client):
+    async def on_ready(self):
+        print(f'Logged on as {self.user}')
+
+    async def on_message(self, message):
+        if message.author == self.user:
+            return
+
+        if message.content.startswith('$meme'):
+            meme_content = await get_meme_url()
+            await message.channel.send(meme_content)
+
+intents = discord.Intents.default()
+intents.message_content = True
+
+client = MyClient(intents=intents)
+
+
+client.run('')
